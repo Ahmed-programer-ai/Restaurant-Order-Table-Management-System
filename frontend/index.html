@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant OS | Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">R</span><span>RESTAURANT<span class="brand-muted">OS</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="/"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="/orders"><span>≡</span> Orders</a>
+        <a class="nav-link" href="/tables"><span>▤</span> Tables</a>
+        <a class="nav-link" href="/menu"><span>◈</span> Menu</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>System operational</span></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1></div><div class="topbar-right"><span class="live-pill"><i></i> Live data</span><span class="avatar">RM</span></div></header>
+      <section class="page-body">
+        <div class="welcome-row"><div><h2>Good service starts here.</h2><p class="muted">Here’s what’s happening in your restaurant today.</p></div><a class="button button-primary" href="/orders">＋ New order</a></div>
+        <div class="section-heading"><h3>Order activity</h3><span class="muted small">Updated just now</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon orange">≡</div><p>Total orders</p><strong id="total-orders">—</strong><span class="stat-foot">All time</span></article>
+          <article class="stat-card"><div class="stat-icon gray">◷</div><p>Pending</p><strong id="count-pending">—</strong><span class="stat-foot">Waiting in queue</span></article>
+          <article class="stat-card"><div class="stat-icon blue">◌</div><p>Preparing</p><strong id="count-preparing">—</strong><span class="stat-foot">In the kitchen</span></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><p>Ready</p><strong id="count-ready">—</strong><span class="stat-foot">Ready to serve</span></article>
+          <article class="stat-card"><div class="stat-icon purple">↗</div><p>Delivered</p><strong id="count-delivered">—</strong><span class="stat-foot">Completed orders</span></article>
+        </div>
+        <div class="stats-grid table-stats">
+          <article class="stat-card compact-stat"><div class="stat-icon green">▤</div><div><p>Available tables</p><strong id="available-tables">—</strong></div><a href="/tables">View tables →</a></article>
+          <article class="stat-card compact-stat"><div class="stat-icon orange">▤</div><div><p>Occupied tables</p><strong id="occupied-tables">—</strong></div><a href="/tables">Manage →</a></article>
+          <article class="stat-card compact-stat"><div class="stat-icon blue">⌑</div><div><p>Urgent queue</p><strong id="urgent-count">—</strong></div><a href="/orders">Open orders →</a></article>
+        </div>
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Recent orders</h3><p class="muted small">Your latest customer orders</p></div><a class="text-link" href="/orders">View all orders →</a></div>
+          <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>TABLE</th><th>ITEMS</th><th>TIME</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="recent-orders"><tr><td colspan="6" class="empty-cell">Loading orders…</td></tr></tbody></table></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="/static/js/main.js"></script><script src="/static/js/dashboard.js"></script>
+</body>
+</html>
